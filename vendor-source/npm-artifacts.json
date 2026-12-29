@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pdfjs-dist@6.3.289",
+    "name": "pdfjs-dist",
+    "version": "6.3.289",
+    "filename": "pdfjs-dist-6.3.289.tgz",
+    "integrity": "sha512-ZHjSVpDa3D6izMq8/04lvkhkATUmL9px6ChPaXc1k6nU2Mrhlg1/7F0bdUqCwUjw3NsPTfPZsMDUU6ZIcRaeQw==",
+    "shasum": "9e46d89489782a479f58d674ae5ddde8481aaa17"
+  },
+  {
+    "id": "tesseract.js@7.0.0",
+    "name": "tesseract.js",
+    "version": "7.0.0",
+    "filename": "tesseract.js-7.0.0.tgz",
+    "integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+    "shasum": "4106fb6245efab40c57b94bc1798368807526be8"
+  },
+  {
+    "id": "foliate-js@1.0.1",
+    "name": "foliate-js",
+    "version": "1.0.1",
+    "filename": "foliate-js-1.0.1.tgz",
+    "integrity": "sha512-Cj4h2ub5aVA+yUgbhvVhCyxwi0GPF4pyNBa6Lw9+6WKY1ReBxipItn2kEBO6u7Vu/xYXjK711R74+t+yW/0u5w==",
+    "shasum": "bcd143845d2ee184c37aedccc271af0c6a0110b1"
+  },
+  {
+    "id": "fflate@0.8.3",
+    "name": "fflate",
+    "version": "0.8.3",
+    "filename": "fflate-0.8.3.tgz",
+    "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==",
+    "shasum": "bc27d8eb30343d4d512abb03480202ce65d825fc"
+  },
+  {
+    "id": "@zip.js/zip.js@2.7.57",
+    "name": "@zip.js/zip.js",
+    "version": "2.7.57",
+    "filename": "zip.js-zip.js-2.7.57.tgz",
+    "integrity": "sha512-BtonQ1/jDnGiMed6OkV6rZYW78gLmLswkHOzyMrMb+CAR7CZO8phOHO6c2qw6qb1g1betN7kwEHhhZk30dv+NA==",
+    "shasum": "66a7ddc071f3e3aa789af50647c04a525685e1a4"
+  },
+  {
+    "id": "tesseract.js-core@7.0.0",
+    "name": "tesseract.js-core",
+    "version": "7.0.0",
+    "filename": "tesseract.js-core-7.0.0.tgz",
+    "integrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw==",
+    "shasum": "596aa1ab5c130adab12f21059e6aa1a1cecc0bab"
+  },
+  {
+    "id": "@tesseract.js-data/pol@1.0.0",
+    "name": "@tesseract.js-data/pol",
+    "version": "1.0.0",
+    "filename": "tesseract.js-data-pol-1.0.0.tgz",
+    "integrity": "sha512-e9naSi/5kIXIMsymriFMUXJ2XWxRY/09qU9pkmEN28nAeMyF70EYkn4G3iHoB2oF/HNhZpy8lCIe1/I2L/BqKA==",
+    "shasum": "015eeb1d751931022993724a79aa389faa6fa954"
+  },
+  {
+    "id": "@tesseract.js-data/eng@1.0.0",
+    "name": "@tesseract.js-data/eng",
+    "version": "1.0.0",
+    "filename": "tesseract.js-data-eng-1.0.0.tgz",
+    "integrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+    "shasum": "285a3f1fb419e8e67bdee93ce288b02bb9097f0a"
+  },
+  {
+    "id": "core-js@3.50.0",
+    "name": "core-js",
+    "version": "3.50.0",
+    "filename": "core-js-3.50.0.tgz",
+    "integrity": "sha512-BRWgOLKkFeCgRudR6zrs8p9XJZcE14grzKMMssoYrk6krtuEZ7MTKPIY5RzOnqsEKIR9kst7wNzphttraT+Yqw==",
+    "shasum": "a18646fcb0097650189b4504c803e887bcae4c0a"
+  },
+  {
+    "id": "regenerator-runtime@0.13.11",
+    "name": "regenerator-runtime",
+    "version": "0.13.11",
+    "filename": "regenerator-runtime-0.13.11.tgz",
+    "integrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==",
+    "shasum": "f6dca3e7ceec20590d07ada785636a90cdca17f9"
+  }
+]

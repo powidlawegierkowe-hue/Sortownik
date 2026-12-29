@@ -1,0 +1,30 @@
+{
+  "name": "sortownik",
+  "version": "5.20.0",
+  "private": true,
+  "description": "Sortownik — porządkowanie dokumentów w przeglądarce (jeden plik HTML)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:e2e": "npm run build:test && node test/e2e/run.cjs dist-test/sortownik.html",
+    "verify": "npm run check && npm run build && npm test",
+    "build:test": "node tools/build.mjs --test --out=dist-test/sortownik.html",
+    "test:browser": "npm run test:e2e && node test/e2e/production.cjs dist/sortownik.html && npm run test:formats",
+    "gate": "node tools/release-gate.mjs",
+    "test:formats": "node test/e2e/formats.cjs dist-test/sortownik.html",
+    "vendor:build": "node tools/vendor-build.mjs",
+    "vendor:check": "node tools/vendor-check.mjs",
+    "vendor:audit": "npm audit --prefix tools/vendor-audit --audit-level=high",
+    "ocr:test:prepare": "node tools/prepare-ocr-test.mjs"
+  },
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0",
+    "playwright": "1.62.1"
+  }
+}

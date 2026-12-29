@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://api.crossref.org https://api.datacite.org https://api.openalex.org https://openlibrary.org https://www.googleapis.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; font-src data: blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sortownik</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h14M9 16h10M9 22h6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("sortownik-theme");if(t==="dark")document.documentElement.dataset.theme="dark";else if(t!=="auto")document.documentElement.dataset.theme="light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>/*@inline css/sortownik.css*/</style>
+</head>
+<body>
+<div id="app" class="no-detail">
+  <header class="topbar">
+    <button class="icon-btn" id="sideToggle" title="Pokaż/ukryj panel kategorii" aria-label="Pokaż lub ukryj panel kategorii" aria-pressed="false">☰</button>
+    <div class="brand">
+      <div class="logo"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h6"/></svg></div>
+      Sortownik <small id="appVersion">v@VERSION@</small>
+    </div>
+    <div class="spacer"></div>
+    <div class="top-actions">
+    <button class="out-btn missing" id="outBtn" title="Folder, w którym powstaną foldery kategorii" aria-label="Wybierz folder docelowy">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5 12 16l2.5-2.5"/></svg>
+      <span><span class="lbl" id="outState">Folder docelowy</span><strong id="outName">wybierz…</strong></span>
+    </button>
+    <div class="seg" id="modeSeg" title="Co zrobić z plikami" role="group" aria-label="Tryb: przenoszenie lub kopiowanie">
+      <button data-mode="move">Przenoś</button><button data-mode="copy">Kopiuj</button>
+    </div>
+    <button class="icon-btn" id="accBtn" title="Trafność na Twoich plikach" aria-label="Trafność na Twoich plikach">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    </button>
+    <button class="icon-btn" id="themeBtn" title="Motyw" aria-label="Motyw">
+      <svg data-t="auto" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <svg data-t="light" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg data-t="dark" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn" id="helpBtn" title="Skróty klawiszowe" aria-label="Skróty klawiszowe">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" title="Ustawienia" aria-label="Ustawienia">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <section class="sec">
+      <div class="sec-head"><h2>Foldery źródłowe</h2></div>
+      <ul class="src-list" id="srcList"></ul>
+      <button class="btn add-src" id="addSrcBtn" aria-label="Dodaj folder źródłowy">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Dodaj folder
+      </button>
+    </section>
+    <section class="sec">
+      <div class="sec-head"><h2>Kategorie → foldery</h2><button class="btn ghost sm" id="addCatBtn" aria-label="Dodaj własną kategorię">+ Własna</button></div>
+      <ul class="cat-list" id="catList"></ul>
+      <p class="hint">Kliknij kategorię, żeby pokazać tylko jej pliki. Nazwę folderu docelowego zmienisz w polu pod nazwą — ukośnik „/” tworzy podfolder.</p>
+    </section>
+  </aside>
+
+  <div class="splitter side" id="splitSide" aria-hidden="true" title="Przeciągnij, aby zmienić szerokość lewego panelu"></div>
+
+  <main class="main">
+    <div id="banner"></div><div id="tabBanner" hidden></div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Szukaj: nazwa, tytuł, autor…" aria-label="Szukaj plików">
+      </div>
+      <div class="chips" id="statusChips" role="group" aria-label="Filtr stanu"></div>
+      <div class="sort">
+        <button class="btn ghost sm resort" id="resortBtn" hidden title="Kolejność zatrzymana, żeby wiersze nie skakały podczas analizy">↻ Uporządkuj</button>
+        <select id="sortSel" aria-label="Sortowanie">
+          <option value="found">Kolejność znalezienia</option>
+          <option value="conf">Najmniej pewne najpierw</option>
+          <option value="name">Nazwa A–Z</option>
+          <option value="cat">Kategoria</option>
+          <option value="pages">Liczba stron</option>
+          <option value="size">Rozmiar</option>
+          <option value="mtime">Data modyfikacji (najnowsze)</option>
+        </select>
+      </div>
+    </div>
+    <div class="bulk" id="bulk" hidden>
+      <span id="bulkCount"></span>
+      <button class="btn sm" id="bulkCat" aria-label="Ustaw kategorię zaznaczonym plikom">Ustaw kategorię ▾</button>
+      <button class="btn sm" id="bulkOk" aria-label="Zatwierdź propozycje dla zaznaczonych plików">Zatwierdź propozycje</button>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="bulkClear" aria-label="Odznacz wszystkie zaznaczone pliki">Odznacz</button>
+    </div>
+    <div class="gwrap" id="gwrap" style="visibility:hidden">
+      <div class="ghead">
+        <div><span class="cb" id="checkAll" title="Zaznacz widoczne" role="checkbox" aria-checked="false" tabindex="0" aria-label="Zaznacz wszystkie widoczne"></span></div>
+        <div>Plik</div><div style="text-align:right">Str.</div><div>Język</div><div>Kategoria</div><div>Pewność</div><div>Status</div>
+      </div>
+      <div class="grid" id="grid" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Lista dokumentów">
+        <div class="grid-spacer" id="gridSpacer"></div>
+        <div class="grid-rows" id="gridRows"></div>
+      </div>
+    </div>
+    <div class="empty" id="empty">
+      <div class="drop-card">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></svg></div>
+        <h1>Dodaj folder z dokumentami</h1>
+        <p>Aplikacja przejrzy wszystkie dokumenty (także w podfolderach): PDF, e-booki (EPUB, MOBI, AZW3, FB2), DJVU, CBZ, DOCX, ODT, RTF, TXT i HTML — i zaproponuje, gdzie co odłożyć.</p>
+        <button class="btn primary big" id="emptyAdd">Wybierz folder</button>
+        <ul>
+          <li>Możesz też przeciągnąć folder na to okno. Kolejne foldery dodasz przyciskiem w panelu po lewej.</li>
+          <li>Przeglądarka nie pozwala wybrać całego Pulpitu, Dokumentów ani dysku C: — wskaż podfolder.</li>
+          <li>Wszystko dzieje się na Twoim komputerze. Pliki nie są nigdzie wysyłane.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <div class="splitter split-detail" id="splitDetail" aria-hidden="true" title="Przeciągnij, aby zmienić szerokość prawego panelu"></div>
+
+  <aside class="detail" id="detail" aria-label="Szczegóły pliku"></aside>
+
+  <footer class="statusbar">
+    <div class="prog">
+      <div class="prog-bar"><b id="progDeep"></b><i id="progFill"></i><u id="progErr"></u></div>
+      <span class="prog-text" id="progText" aria-live="off">Brak plików</span>
+    </div>
+    <div class="status-actions">
+      <button class="btn" id="pauseBtn" hidden aria-label="Wstrzymaj analizę">Wstrzymaj analizę</button>
+      <button class="btn danger" id="stopBtn" hidden aria-label="Zatrzymaj operację po bieżącym pliku">Zatrzymaj po bieżącym</button>
+      <button class="btn" id="undoBtn" hidden aria-label="Cofnij ostatnią operację">Cofnij ostatnie</button>
+      <button class="btn" id="reportBtn" hidden title="Pobierz raport ostatniej operacji" aria-label="Pobierz raport CSV ostatniej operacji">Raport CSV</button>
+      <div class="run-info" id="runInfo"></div>
+      <button class="btn" id="dupBtn" hidden title="Znajdź identyczne pliki we wszystkich źródłach" aria-label="Znajdź i porównaj duplikaty we wszystkich źródłach">Duplikaty</button>
+      <button class="btn primary" id="runBtn" disabled aria-label="Wykonaj operację na plikach">Przenieś</button>
+    </div>
+  </footer>
+</div>
+
+<div class="popover" id="menu" hidden role="menu" aria-label="Wybierz kategorię"></div>
+<div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"></div></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Podgląd dokumentu">
+  <div class="v-top">
+    <button class="icon-btn" id="vUp" title="Poprzedni plik (↑)" aria-label="Poprzedni plik">▲</button>
+    <button class="icon-btn" id="vDown" title="Następny plik (↓)" aria-label="Następny plik">▼</button>
+    <div class="v-title"><b id="vName"></b><span id="vInfo" class="sub"></span></div>
+    <div class="v-nav"><button class="icon-btn" id="vPrev" title="Poprzednia strona (←)" aria-label="Poprzednia strona">‹</button><span id="vPage" aria-live="polite"></span><button class="icon-btn" id="vNext" title="Następna strona (→)" aria-label="Następna strona">›</button></div>
+    <button class="icon-btn" id="vClose" title="Zamknij (Esc / Spacja)" aria-label="Zamknij podgląd">✕</button>
+  </div>
+  <div class="v-body"><div class="v-stage" id="vStage" tabindex="-1"></div><aside class="v-side" id="vSide"></aside></div>
+  <div class="v-help"><kbd>←</kbd><kbd>→</kbd> strony · <kbd>↑</kbd><kbd>↓</kbd> poprzedni / następny plik · <kbd>1</kbd>–<kbd>9</kbd> kategoria i dalej · <kbd>Enter</kbd> zatwierdź i dalej · <kbd>X</kbd> zaznacz · <kbd>Spacja</kbd>/<kbd>Esc</kbd> zamknij</div>
+</div>
+<div class="drop-overlay"><div>Upuść folder, żeby go dodać</div></div>
+
+<script type="text/plain" id="pdfjs-src">/*@inline vendor/pdfjs.js*/</script>
+<script type="text/plain" id="pdfjs-worker-src">/*@inline vendor/pdfjs-worker.js*/</script>
+<script type="application/json" id="pdfjs-wasm">/*@inline vendor/pdfjs-wasm.json*/</script>
+<script>/*@inline vendor/tesseract.js*/</script>
+<script>/*@inline vendor/foliate.js*/</script>
+<script type="text/plain" id="djvu-worker-src">/*@inline vendor/djvu-worker.js*/</script>
+<script type="application/json" id="licenses-src">/*@inline vendor/licenses.json*/</script>
+<script>/*@inline js/textfix.js*/</script>
+<script>/*@inline js/calibration.js*/</script>
+<script>/*@inline js/formats.js*/</script>
+<script>/*@inline js/naming.js*/</script>
+<script>/*@inline js/ocr.js*/</script>
+<script>/*@inline js/engine.js*/</script>
+<script>/* ============================================================
+   SORTOWNIK v@VERSION@ — interfejs, stan plików, duplikaty między źródłami
+   Stan pliku: jedno pole `phase`:
+     queued → analyzing → (refining →) ready | error → busy → done
+   + `running` (zadanie analizy trwa), `aErr` (błąd analizy), `oErr` (błąd operacji)
+   ============================================================ */
+/*@app js/app*/</script>
+</body>
+</html>

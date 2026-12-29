@@ -1,0 +1,38 @@
+{
+  "version": "5.20.0",
+  "status": "blocked",
+  "requirements": [
+    {
+      "id": "owner_approval",
+      "verified": true,
+      "evidence": "2026-12-28: owner explicitly approved public v5.20 GitHub release; GitHub Pages deferred."
+    },
+    {
+      "id": "distribution_license",
+      "verified": true,
+      "evidence": "Owner approved MIT original and GPLv3 integrated. LICENSE, LICENSE-MIT, COPYRIGHT notices, license scope, and in-app notices prepared."
+    },
+    {
+      "id": "corresponding_source",
+      "verified": true,
+      "evidence": "Verified registry artifacts, DjVu full source (33 matching blobs), exact vendor rebuild (6 inputs), complete JS maps, and revision-pinned native source/build links. Native PDF decoder recompilation not performed; OpenJPEG build wrapper revision inferred. Confirm continued availability of archives at public release and keep equivalent source access. On 2026-12-28, the 10 pinned upstream GitHub revisions were reachable via GitHub API."
+    },
+    {
+      "id": "browser_ci",
+      "verified": true,
+      "evidence": "Local actual Chromium 158: 28/28 Node tests, E2E, format and OCR EN/PL tests, layouts 1440x900/1646x1029/2880x1800, file:// smoke passed. GitHub CI not run yet; Pages job retests before deploy."
+    },
+    {
+      "id": "pages_origin",
+      "verified": false,
+      "evidence": "Owner explicitly deferred GitHub Pages. Separate origin decision and approval still required."
+    }
+  ],
+  "release": {
+    "approved": true,
+    "approved_on": "2026-12-28",
+    "tag": "v5.20.0",
+    "scope": "Public repository and GitHub Release only. GitHub Pages explicitly deferred. Release assets require successful CI."
+  },
+  "status_meaning": "GitHub Pages gate remains blocked; repository and GitHub Release have separate approval."
+}

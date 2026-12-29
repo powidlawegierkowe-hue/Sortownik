@@ -1,0 +1,1 @@
+{"name":"sortownik-vendor-audit","version":"1.0.0","private":true,"dependencies":{"pdfjs-dist":"6.3.289","foliate-js":"1.0.1","@zip.js/zip.js":"2.7.57","fflate":"0.8.3","tesseract.js":"7.0.0","tesseract.js-core":"7.0.0","core-js":"3.50.0","regenerator-runtime":"0.13.11"}}

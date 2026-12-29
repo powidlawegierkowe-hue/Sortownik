@@ -1,0 +1,172 @@
+{
+  "verified_source_commit": "eca3e69c966f3b7fcf0453f39029bc1e409fea8a",
+  "identical_code_release_tag": "L.0.5.4_V.0.9.2",
+  "tag_commit": "466f0d1735cf8287633966472cfbecf83e304f99",
+  "files": [
+    {
+      "path": "library/src/ByteStream.js",
+      "git_blob_sha1": "a91831b18b0a091c4e95ecaa9ad4efa005f38edb",
+      "sha256": "7bbc4ce145ae0a0a8d8b6596e8377b2df26df9f461cb4173356293b83a5080e7"
+    },
+    {
+      "path": "library/src/ByteStreamWriter.js",
+      "git_blob_sha1": "e148ee984130f91e32aceb8b87a4f6526b65295a",
+      "sha256": "458b031a3081617c97bf374e5818f8116d4ef91c05dfacb9771826b6150d4279"
+    },
+    {
+      "path": "library/src/DjVu.js",
+      "git_blob_sha1": "6a818d863fdcd64998507251bfe3759d2585fae6",
+      "sha256": "76354b34880be8c65e8afb2a020682a08d86e5cb814c2a8f00c9d3e202168308"
+    },
+    {
+      "path": "library/src/DjVuDocument.js",
+      "git_blob_sha1": "ad00f147d43aba328d02c53b009c00747907416e",
+      "sha256": "31c029b0ee16a1074fe1b20627354f140d1598cea7f0a679de252c3116cbc923"
+    },
+    {
+      "path": "library/src/DjVuErrors.js",
+      "git_blob_sha1": "421497403fb8822d42593df487bcd768fb816ef9",
+      "sha256": "9e96bfdbe4b325c2848d3453f1966f7f87aa63f004672eb1b9dd905fc723b036"
+    },
+    {
+      "path": "library/src/DjVuPage.js",
+      "git_blob_sha1": "3d300e31fad0e500f13ca04b1bb99a4d8d43e07c",
+      "sha256": "bd8f938dc86a833cde7691c5003dbf95317242d3db4d8192cf6b98858b07c27b"
+    },
+    {
+      "path": "library/src/DjVuWorker.js",
+      "git_blob_sha1": "76aaf5f593ba2bc10d93f7a2ccb308dabcec2344",
+      "sha256": "d1727d23963245e8c1e4def8fce04789fba3886ebce86af1be4699a01f0350a3"
+    },
+    {
+      "path": "library/src/DjVuWorkerScript.js",
+      "git_blob_sha1": "8bc4f1ada9d45a1eaf0e8e39978d0b23ecb65678",
+      "sha256": "e882b0ec59f1714126531f7c7f340aacc7c3ffa5d5057eee500e6a4ec2b9e2ac"
+    },
+    {
+      "path": "library/src/DjVuWriter.js",
+      "git_blob_sha1": "64d567dac8fcb74506607e890ecd0de5257a6be0",
+      "sha256": "11798d8f2b03d0f4a92871dfbc6c575ea01a361c23185ad37f3b9ac8b6e55998"
+    },
+    {
+      "path": "library/src/ZPCodec.js",
+      "git_blob_sha1": "d454bcc0bdb18cc385719962a299b25746070c5e",
+      "sha256": "d86e9a6109ec505ed9ba30d79c4c53e268a8228704081a9ff5783ee4477ae342"
+    },
+    {
+      "path": "library/src/bzz/BZZDecoder.js",
+      "git_blob_sha1": "5e9f26214e3e396dd758d9aad975b6d2aea487e8",
+      "sha256": "5e96b1f2a898bb725552a6594c1b4d40c097cacf188ce18107574472bee53686"
+    },
+    {
+      "path": "library/src/bzz/BZZEncoder.js",
+      "git_blob_sha1": "fc5044b5726c4c0bcab1cf97c998ef12aa400885",
+      "sha256": "7fb182f69fec7026f0cede27a8affabb3c46f965b3e3086f8b3b95c7e5bea615"
+    },
+    {
+      "path": "library/src/chunks/DirmChunk.js",
+      "git_blob_sha1": "1527b80b25a81de1a26039d0f9f399be133c6760",
+      "sha256": "3a520ceabc78dae6ca646932dec95e6e4a7c7bef08aa3c4ada99eaf52551e423"
+    },
+    {
+      "path": "library/src/chunks/DjViChunk.js",
+      "git_blob_sha1": "212be128033e3d714aac86c8c5c20a4b741a94c7",
+      "sha256": "3ceef74c57d1ae3b23a8b222d7dfeebc8ee982df16ebf062331bab823f25b66c"
+    },
+    {
+      "path": "library/src/chunks/DjVuAnno.js",
+      "git_blob_sha1": "10c3f891fe3754ed23486e6f30b71727d54a3cbd",
+      "sha256": "eed41717bd46e2dc4fcae24423d948cb862bee51873bbbbe960a23e1dcac5dc9"
+    },
+    {
+      "path": "library/src/chunks/DjVuPalette.js",
+      "git_blob_sha1": "08e4a0c5a6d28d15fe770335e534e6588b5d3594",
+      "sha256": "58498ad60130787b19ecc62d8df3eeb8835933c27c20510856ec5c3b49073234"
+    },
+    {
+      "path": "library/src/chunks/DjVuText.js",
+      "git_blob_sha1": "7bf376cdbd10a55af662001671dde2e9fa8e1cb0",
+      "sha256": "554a4ab649cc2e7526afc30108729f4087beffe24caeba0b097d1819df57b1c0"
+    },
+    {
+      "path": "library/src/chunks/IFFChunks.js",
+      "git_blob_sha1": "74e6c2562a4e0f98f90cd16f3ceeae5003bd61f6",
+      "sha256": "bbac1bd6982ae6e72714655332f64d5eec4cdac84511af3ba5001122f320ec4e"
+    },
+    {
+      "path": "library/src/chunks/NavmChunk.js",
+      "git_blob_sha1": "1da2d8388dd72177364209f533bd32f9ab388335",
+      "sha256": "a228bf27318b99d0e55ee76168dc9b18cb7194e4fb15f6c3f0e75b5964bc61f4"
+    },
+    {
+      "path": "library/src/chunks/ThumChunk.js",
+      "git_blob_sha1": "d2321bddb817565f0d5042d8fdf9ff9b24349b27",
+      "sha256": "ad3947f06db049d3377aa51467f517a024477bd397708349305a884cb2aabbd1"
+    },
+    {
+      "path": "library/src/index.js",
+      "git_blob_sha1": "0cc714e9faf99a94bfc5facbf75c4f77ca1ce9ab",
+      "sha256": "fd1969e75c06908c8256265a9bea85f8221f8857223db33211e78676031eba16"
+    },
+    {
+      "path": "library/src/iw44/IWCodecBaseClass.js",
+      "git_blob_sha1": "61910f7a3bc68fa7db9c130a8323b5d1a80bc44c",
+      "sha256": "1603c27e022ed8d8423dd42534ed5acd383c84a66a7236d4327e0911d7e96ab0"
+    },
+    {
+      "path": "library/src/iw44/IWDecoder.js",
+      "git_blob_sha1": "50153270234658fd2864d94e10eb95168981e488",
+      "sha256": "1817a504733e7f5b8da11cce884bd70caa60707a99cff0bef82df8751726722e"
+    },
+    {
+      "path": "library/src/iw44/IWEncoder.js",
+      "git_blob_sha1": "5f7dd1512e49d4fc6f9d6d6faa106bd9dcc8a6c7",
+      "sha256": "af407a21883b89b17961fa9c59a20c1c79825a738218a2e449d44c43317a52fe"
+    },
+    {
+      "path": "library/src/iw44/IWImage.js",
+      "git_blob_sha1": "61759e6b2cf1a5e9b90d34dcca041b3d7bf09619",
+      "sha256": "acede2beafd59b8db97510ae9968e7a5db65cff8afa3fa2a244f4aea6fa38cc7"
+    },
+    {
+      "path": "library/src/iw44/IWImageWriter.js",
+      "git_blob_sha1": "cbc8a681543f2461319a5a4fc927f976f7814503",
+      "sha256": "647f6a2c68da01aee93e63a3f07f56e27acd1a52ac0e3b290a99e65474000717"
+    },
+    {
+      "path": "library/src/iw44/IWStructures.js",
+      "git_blob_sha1": "18d3167a4e9e74188872f9271f22e779e6b38014",
+      "sha256": "c8037909b6936e01c80987f28e356b126f1ab94185da0a44a1283ac7b71b143a"
+    },
+    {
+      "path": "library/src/jb2/JB2Codec.js",
+      "git_blob_sha1": "3794f00909ac7c929016214a24a014da892fd27a",
+      "sha256": "3dc9d4866b5bd8b6408846ed26319c819c9a8e6253b5a6c53d9d5edb721cc21d"
+    },
+    {
+      "path": "library/src/jb2/JB2Dict.js",
+      "git_blob_sha1": "5cc20d4f8bcf72828e53f1c299e539f3d48e07f9",
+      "sha256": "b2fee517f000a1ceb8f61a2ebbc93eacf38524e5d1f76bb89ce49ed196d4e798"
+    },
+    {
+      "path": "library/src/jb2/JB2Image.js",
+      "git_blob_sha1": "04e820bbea5240090ad4554ba0dc53ee25414271",
+      "sha256": "564ef88788a3b93005516bc4c174a05fdfa35fcaa625f1167cd34723a85f8e8d"
+    },
+    {
+      "path": "library/src/jb2/JB2Structures.js",
+      "git_blob_sha1": "7bb7ca4ccc79bf568dadafdd5b2c61f218d37558",
+      "sha256": "50a8658e77812651f138dff9496b7996e82bf39421629bd78890b0bc4c886d08"
+    },
+    {
+      "path": "library/src/methods/bundle.js",
+      "git_blob_sha1": "9d6af62edfc54e3d8c490e5f0ed3fccf1157302a",
+      "sha256": "14cb15a485644f183b4b4e4f7c4136dc56d03552b5d5a84eda1076a8d7f7b8e2"
+    },
+    {
+      "path": "library/src/methods/load.js",
+      "git_blob_sha1": "5ab84bb78446c299801d6869d563bad3f726c827",
+      "sha256": "ef8594fdfded64c137f234a5395a09c57d212bc8eb4af57292b86fc2e32cfe33"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+name: Publish GitHub Pages (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm run gate
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run vendor:audit
+      - run: npm run vendor:check
+      - run: npm run verify
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run ocr:test:prepare
+      - run: npm run test:browser
+        env:
+          OCR_FIXTURES_DIR: .ocr-test
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Stage static distribution and corresponding source
+        run: |
+          mkdir -p site
+          cp dist/sortownik.html site/index.html
+          cp LICENSE COPYING LICENSE-MIT LICENSE_SCOPE.md THIRD_PARTY_NOTICES.md site/
+          cp vendor-source/README.md site/SOURCE.md
+          cp docs/PRIVACY.md site/
+          git archive --format=zip --prefix=sortownik/ -o site/sortownik-source.zip HEAD
+          (cd site && sha256sum index.html sortownik-source.zip > SHA256SUMS.txt)
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
